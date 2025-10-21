@@ -1,0 +1,419 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6f9;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* ===== LOGIN/REGISTER PAGES ===== */
+body.auth {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+}
+
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    width: 400px;
+    text-align: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.container h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #007bff;
+}
+
+/* Inputs */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0,123,255,0.2);
+}
+
+/* Buttons */
+button {
+    width: 95%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #007bff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* Error / Success messages */
+.msg {
+    margin: 10px 0;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.msg.error {
+    background: #ffe6e6;
+    color: #cc0000;
+}
+
+.msg.success {
+    background: #e6ffe6;
+    color: #009933;
+}
+
+/* ===== DASHBOARD LAYOUT ===== */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100%;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 240px;
+    flex: 1;
+    padding: 40px;
+    background: #f4f6f9;
+}
+
+.main-content h1 {
+    margin-bottom: 15px;
+    font-size: 26px;
+    color: #333;
+}
+
+.card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* ===== THEMES ===== */
+
+/* Admin = Blue */
+.admin-theme .sidebar {
+    background: #007bff;
+    color: #fff;
+}
+.admin-theme .container h2,
+.admin-theme .main-content h1 {
+    color: #007bff;
+}
+
+/* User = Green */
+.user-theme .sidebar {
+    background: #28a745;
+    color: #fff;
+}
+.user-theme .container h2,
+.user-theme .main-content h1 {
+    color: #28a745;
+}
+
+.user-theme button {
+    background: #28a745;
+}
+.user-theme button:hover {
+    background: #1e7e34;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        position: relative;
+        height: auto;
+    }
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+    .container {
+        width: 95%;
+    }
+}
+textarea {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    resize: vertical;
+    transition: 0.3s;
+}
+
+textarea:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0,123,255,0.2);
+}
+/* ===== Manage Announcements table & actions ===== */
+
+/* Wraps the table so we can round corners and keep the card shadow */
+.styled-table-wrapper {
+  background: transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+/* Main table style */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 15px;
+}
+
+/* Header */
+.styled-table thead th {
+  background: #2b7ce9;        /* header blue (matches admin theme) */
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+/* Body cells */
+.styled-table tbody td {
+  padding: 16px;
+  vertical-align: top;
+  color: #333;
+  border-bottom: 1px solid #eef2f6;
+}
+
+/* Even row background and hover */
+.styled-table tbody tr:nth-child(even) {
+  background: #fbfdff;
+}
+.styled-table tbody tr:hover {
+  background: #f1f7ff;
+}
+
+/* Actions column layout */
+.styled-table .actions {
+  white-space: nowrap;
+}
+
+/* Buttons */
+.btn-edit, .btn-delete {
+  display: inline-block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  margin-right: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform .08s ease, opacity .12s;
+}
+.btn-edit { background: #28a745; }
+.btn-edit:hover { transform: translateY(-2px); opacity: .95; }
+.btn-delete { background: #e74c3c; }
+.btn-delete:hover { transform: translateY(-2px); opacity: .95; }
+
+/* small icon-only delete button variant (if you use icon button) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+/* Keep the table inside the dashboard card spacing */
+.main-content .card { padding: 14px; }
+
+/* Sidebar active link style */
+.sidebar a {
+  color: #fff;
+  opacity: 0.85;
+}
+.sidebar a.active {
+  background: rgba(255,255,255,0.12);
+  box-shadow: inset 4px 0 0 rgba(255,255,255,0.06);
+  opacity: 1;
+}
+/* ===== View Button (for Manage Announcements) ===== */
+.btn-view {
+  display: inline-block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  margin-right: 6px;
+  background: #17a2b8; /* teal/blue */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform .08s ease, opacity .12s;
+}
+
+.btn-view:hover {
+  background: #138496; /* darker teal on hover */
+  transform: translateY(-2px);
+  opacity: .95;
+}
+/* ===== EXTRA RESPONSIVE FIXES ===== */
+
+/* For tablets */
+@media (max-width: 992px) {
+  .container {
+    width: 80%;
+  }
+  .main-content {
+    padding: 25px;
+  }
+}
+
+/* For mobile phones */
+@media (max-width: 576px) {
+  /* Container (login/register) */
+  .container {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .container h2 {
+    font-size: 18px;
+  }
+
+  input, textarea, button {
+    width: 100%;
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  /* Dashboard layout */
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 15px;
+    position: relative;
+    box-shadow: none;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .sidebar h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .sidebar a {
+    display: inline-block;
+    margin: 5px 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 15px;
+  }
+
+  /* Tables - make scrollable */
+  .styled-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .styled-table {
+    min-width: 600px; /* so user can scroll horizontally */
+    font-size: 13px;
+  }
+
+  /* Cards */
+  .card {
+    padding: 15px;
+  }
+}
+
